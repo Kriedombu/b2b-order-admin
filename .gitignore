@@ -1,0 +1,59 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# playwright
+/test-results/
+/playwright-report/
+
+# 상태 캡처(pnpm capture — scripts/capture-states.mjs · CAPTURE_OUT 기본)
+/.captures/
+
+# 점검 · 캡처 출력
+/.check/
+/.captures/
+/.next-*/
+
+# 백엔드 판 설치본(scripts/with-backend.mjs — 판마다 .backend/<커밋>)
+/.backend/
+
+# Vercel 연결(vercel link — 데모 배포 · 백엔드 레포 deploy/demo/)
+.vercel/
+# vercel link가 스스로 붙이는 줄(없으면 연결할 때마다 다시 붙는다 — 위 .vercel/와 겹침)
+.vercel
+
+# next dev가 AI 코딩 도구를 감지하면 스스로 만드는 안내 파일
+/AGENTS.md

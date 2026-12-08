@@ -1,0 +1,20 @@
+# 이미지에 들일 것만 적는다(나머지는 모두 뺀다) — 비밀(.env 계열) · .backend(백엔드 판 설치본) · 캡처 · 시험 산출물(.check · .next-*) · 문서 · 점검 스크립트 · .git · node_modules(이미지 안에서 설치)가 들어가지 않게
+# 확인: docker run --rm --entrypoint find <이미지> /app -path /app/node_modules -prune -o -type f -print(Dockerfile 머리)
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!tsconfig.json
+!postcss.config.mjs
+!proxy.ts
+!instrumentation.ts
+!instrumentation-client.ts
+!app/
+!components/
+!lib/
+!public/
+# 들인 폴더 안에서도 다시 뺀다
+**/.env
+**/.env.*
+**/.DS_Store

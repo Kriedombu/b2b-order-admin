@@ -1,0 +1,26 @@
+# Vercel CLI 업로드 제외(데모 배포 — vercel deploy가 이 폴더를 올린다)
+# Vercel CLI는 .gitignore를 읽지 않는다 — 기본 제외(.git · .next · .vercel · .env.local · .env.*.local · node_modules …) 말고는
+# 전부 올린다(https://vercel.com/docs/deployments/vercel-ignore 「Uploaded Files」 · CLI 62.2.0 getVercelIgnore 실측 2026-11-17).
+# 그래서 .gitignore에 있는 것도 여기 다시 적는다. 문법은 .gitignore와 같다(가운데 / 가 있으면 뿌리 기준).
+# 폴더는 끝 / 없이 적는다 — CLI는 폴더 이름에 / 를 붙이지 않고 대조해 「.backend/」 꼴이면 빈 폴더 이름이 올라간다(실측)
+
+# 비밀 · 로컬 계정 메모
+.env*
+!.env.example
+*계정*
+.state
+*.state
+.vercel
+
+# 로컬 산출물(.gitignore와 같은 줄 — 백엔드 판 설치본 .backend/ 포함)
+/.backend
+/.captures
+/.check
+/.next-*
+/test-results
+/playwright-report
+/coverage
+/out
+/build
+*.tsbuildinfo
+*.pem

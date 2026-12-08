@@ -1,0 +1,10 @@
+{
+  "note": "판정 표 잠금(scripts/check-lock.mjs) — 손으로 고치지 않는다. 판정 표 · 계약을 바꿀 때 pnpm lock:update 뒤 변경 기록과 같은 커밋에",
+  "contractVersion": "1.14.0",
+  "record": "CC-55",
+  "files": {
+    "contract/openapi.yaml": "18d48de8f0d4b9b9fcefd557def642043f011a7c9558e61bb7538a8494708d16",
+    "scripts/smoke-api.mjs": "3aed16ff7593841a49b6d78bccb479c3724c5d8f82912e3510a8a19472b2edd6",
+    "scripts/lib/contract-check.mjs": "a7eb77edb387ea97f49bfcf57b329e0cf28d2bc386b30c070dc5d19661b2a05c"
+  }
+}

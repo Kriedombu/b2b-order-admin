@@ -1,0 +1,37 @@
+# CI — push · PR · 매주 월요일 09:00(한국 시간).
+# 브라우저 없이 도는 검사만: gate:fast · 잔재 · 운영 의존성 감사 · 계약 ↔ 생성 타입 · 목 API 연기 · 일반 빌드 · 응답 머리글.
+# 브라우저 게이트(레이아웃 · 접근성 · 흐름 · 캡처 · 오류 추적 · 검토 모드 꺼짐)는 로컬 `pnpm gate`에서 — 브라우저 설치로 분량이 크다.
+# (v0.2 첫 실행이 check:review-off에서 실패 — 그 검사는 Playwright 브라우저를 쓴다. 2026-10-22 CI 로그)
+name: gate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # 판은 package.json packageManager에서 읽는다
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm gate:fast
+      - run: pnpm check:residue
+      - run: pnpm check:terms
+      - run: pnpm check:audit
+      - run: pnpm check:contract
+      - run: pnpm check:lock
+      - run: pnpm smoke:api
+      - run: pnpm build
+      - run: pnpm check:headers

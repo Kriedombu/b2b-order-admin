@@ -1,0 +1,4 @@
+{
+  "//": "점검 서버(scripts/lib/server.mjs) 전용 — next dev가 tsconfig.json include에 .next-<tag> 타입 글롭을 더하지 않게(extends가 있으면 Next가 고치지 않는다)",
+  "extends": "./tsconfig.json"
+}

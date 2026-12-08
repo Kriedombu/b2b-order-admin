@@ -1,0 +1,434 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* 어드민 토큰 — HeroUI v3(@heroui/styles 3.2.6) · 라이트(아래 :root 블록) + 다크(그 아래 [data-theme="dark"] 블록 — 사용자 지시 2026-11-06).
+   바탕: 사용자 웹 app/globals.css의 라이트 블록 · 흰 바탕 보정(①~⑧).
+   그 위에 시안 2 「블루 카드」(어드민 시안 S5 표현 b1 — 사용자 판정 2026-10-21 「시안 2로 진행하자」)를 기본 값으로 넣었다.
+   벤치마크 실측(2026-10-21 · 1280 · getComputedStyle): [TA] TailAdmin 무료 데모 · [FA] Falcon v3.24.0 공개 데모(보기만, 코드 복사 없음).
+   기준(WCAG 2.2 AA)으로 고친 값은 「AA」로, 실측에 없는 값은 「추정」으로 적었다.
+   HeroUI 테마 변수는 @layer theme에 있다 — 여기 :root는 층 밖이라 HeroUI 기본보다 앞선다(값만 바꾼다).
+   이 레포 팔레트: 강조(파랑) 자리를 사용자 웹 판정 D3(프리셋 d-b3)의 주색 연두 #5d811e로 바꿨다 — 같은 색상(82°)에서 밝기만 낮춰 AA(「연두 AA」).
+   표현(구조 · 면 · 모서리 · 글자 단계 · 상태색)은 시안 2 그대로. 진녹색 메뉴 띠(#213a36)는 가져오지 않았다(사이드바 표현은 한 벌 고정) */
+:root,
+.light,
+[data-theme="light"] {
+  /* ── 시안 2 이름 토큰(HeroUI에 없는 것) ── */
+  /* 쪽 바탕 — [FA] body #edf2f9([TA] #f9fafb는 그림자 카드가 묻혀 [FA]를 골랐다) */
+  --page: #edf2f9;
+  /* 사이드바 · 상단바 경계 — [TA] 1px #e4e7ec */
+  --chrome-line: #e4e7ec;
+  /* 표 머리 띠 · 카드 바닥 · 옅은 hover — [FA] th · card-footer #f9fafd */
+  --band: #f9fafd;
+  /* 사이드바 지금 위치 바탕 — 연두 AA: 주색 색상 · 밝기 94%(주색 글자 4.72:1) */
+  --nav-active: #f0f7e3;
+  /* 사이드바 항목 글자 · 아이콘 · 폼 이름표 · 보조 단추 글자 — [TA] #344054 · #667085 */
+  --nav-foreground: #344054;
+  --nav-icon: #667085;
+  /* 표 머리 글자 — [FA] th #344050 */
+  --th-foreground: #344050;
+  /* 흰 보조 단추 · 윤곽 단추 선 — [TA] #d0d5dd(글이 있는 단추라 1.4.11 대상 아님) */
+  --control-line: #d0d5dd;
+  /* 흰 보조 단추 — [TA] Edit · Filter 단추 흰 바탕 · 올렸을 때 #f9fafb · 누를 때 #f2f4f7 */
+  --control-bg: #ffffff;
+  --control-bg-hover: #f9fafb;
+  --control-bg-pressed: #f2f4f7;
+
+  /* ── 바탕 · 글자 ── */
+  /* --background는 흰색(상단바 · 사이드바 · 흰 단추가 쓴다) — 쪽 회색은 --page */
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-secondary: var(--band);
+  --surface-tertiary: #f2f4f7;
+  /* 제목 · 본문 — [TA] #1d2939(쪽 바탕 위 13.1:1) */
+  --foreground: #1d2939;
+  /* ① 보조 글자 — [TA] #667085는 회색 바탕 #edf2f9 위 4.42:1(AA 미달) → [FA] 본문색 #5e6e82(회색 바탕 4.63 · 흰 바탕 5.21) AA */
+  --muted: #5e6e82;
+  /* 경계 — [TA] 카드 · 상단바 #e4e7ec / 구분선 — [FA] 행 경계 #edf2f9 */
+  --border: #e4e7ec;
+  --separator: #edf2f9;
+  /* 회색 단추 · 기본 칩 바탕 — [TA] gray-100 #f2f4f7 */
+  --default: #f2f4f7;
+  --default-foreground: #1d2939;
+
+  /* ── 강조(연두 — 이 레포 팔레트) ── */
+  /* ③ D3 주색 #5d811e는 흰 바탕 4.54 · 쪽 바탕 #edf2f9 4.04:1(링크 AA 미달) → 같은 색상에서 밝기 31% → 29% #56771c(쪽 바탕 4.61 · 지금 위치 바탕 4.72) 연두 AA */
+  --accent: #56771c;
+  --accent-foreground: #ffffff;
+  /* 올렸을 때 — 밝기 0.85배(시안의 15% 어둡게 규칙 그대로) */
+  --accent-hover: #496517;
+  --focus: #56771c;
+  --link: #56771c;
+  /* 채움 단추(.button--primary — 아래 @layer components) — 칸 · 글자 · 올렸을 때 */
+  --action: var(--accent);
+  --action-foreground: #ffffff;
+  --action-hover: var(--accent-hover);
+
+  /* ── 옅은 칩 · 배지 — 바탕 · 글자 쌍(⑥ 옅은 글자 고정) ── */
+  /* 진행: 연두 AA — 주색 색상 · 밝기 90% 바탕 / 올렸을 때 색 글자 */
+  --accent-soft: #e9f2d9;
+  --accent-soft-foreground: #496517;
+  --accent-soft-hover: #e2eecd;
+  /* 완료: [TA] #ecfdf3 / #039855(3.54:1 AA 미달) → 글자 0.85배 #038148(4.70) AA */
+  --success: #038148;
+  --success-soft: #ecfdf3;
+  --success-soft-foreground: #038148;
+  /* 경고 채움 — HeroUI 라이트 기본값 그대로(다크도 값을 적어 두려고 여기 옮겼다 — 두 판이 앱 토큰에서 보이게) */
+  --warning: oklch(0.7819 0.1585 72.33);
+  /* 대기: [TA] #fffaeb / #dc6803(3.34:1 AA 미달) → 글자 0.83배 #b75602(4.63) AA */
+  --warning-soft: #fffaeb;
+  --warning-soft-foreground: #b75602;
+  /* 데모 띠(데모 빌드 — components/demo/demo-band.tsx) — 사용자 웹 데모 띠와 같은 색(웹 프리셋 d-b3 --hero · --hero-foreground · 사용자 2026-11-17 「색상은 웹쪽으로」) · 글자 4.54:1 */
+  --demo-band: #5d811e;
+  --demo-band-foreground: #ffffff;
+  /* ⑤ 실패 · 위험 단추: [TA] #fef3f2 / #d92d20(4.44:1 AA 미달) → 글자 0.97배 #d22c1f(4.69) AA */
+  --danger: #d22c1f;
+  --danger-soft: #fef3f2;
+  --danger-soft-foreground: #d22c1f;
+  /* 취소(기본 칩): [TA] gray-100 바탕 + 보조 글자(#5e6e82 on #f2f4f7 4.73) */
+  --default-soft: #f2f4f7;
+  --default-soft-foreground: #5e6e82;
+
+  /* ── 입력칸 ── */
+  /* ② [TA] 흰 바탕 · 그림자 xs. 경계 [TA] #d0d5dd는 흰 바탕 1.47:1(1.4.11 미달) → #878f9f(3.25:1) AA — 추정 값 */
+  --field-background: #ffffff;
+  --field-border-width: 1px;
+  --field-border: #878f9f;
+  --field-placeholder: var(--muted);
+  --field-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+
+  /* ── 모서리 · 그림자 ── */
+  /* [TA] 단추 · 입력 · 사이드바 항목 8px / 카드는 [TA] 16 · [FA] 6 사이에서 [TA] 표 틀 · 아이콘 상자 12px */
+  --radius: 0.5rem;
+  --field-radius: 0.5rem;
+  /* ⑧ 카드 모서리 — 컨트롤 모서리(--radius)와 따로 */
+  --card-radius: 0.75rem;
+  /* 카드 그림자 — [FA] .card box-shadow 그대로(테두리 없음). HeroUI 카드(shadow-surface)가 이 토큰을 쓴다 */
+  --surface-shadow:
+    0 7px 14px 0 rgba(65, 69, 88, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+  /* 떠 있는 판(메뉴 · 대화 상자 · 알림) — [FA] 카드 그림자를 한 단 키움 — 추정 */
+  --overlay-shadow:
+    0 7px 14px 0 rgba(65, 69, 88, 0.12), 0 14px 28px 0 rgba(0, 0, 0, 0.1);
+  --accent-glow: none;
+
+  /* 차트 반원 · 막대 바탕 */
+  --gauge-track: #e4e7ec;
+  /* 차트 계열 색(WCAG 1.4.11 — 카드 위 3:1) — 대기 · 완료는 옅은 배지 글자색이 아닌 채움 색이라 글자색을 섞어 어둡게 한다. 다크는 이 식이 거꾸로 밝게 만들어 따로 정한다 */
+  --chart-warning: color-mix(in oklab, var(--warning) 70%, var(--foreground));
+  --chart-success: color-mix(in oklab, var(--success) 70%, var(--foreground));
+  /* 차트 툴팁 그림자 — 글자색을 옅게 섞는다. 다크는 글자색이 밝아 번져 보이므로 따로 정한다 */
+  --tip-shadow: 0 8px 24px -6px
+    color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+/* 다크 — <html data-theme="dark" class="dark">(lib/theme.ts — 첫 화면 스크립트 · 상단바 「화면 모드」가 붙인다).
+   위 라이트 블록의 :root는 다크에서도 맞는다 — 여기서 다시 정하지 않은 색 토큰은 라이트 값이 그대로 남는다. 라이트 블록에 색을 더하면 여기에도 더한다
+   (pnpm check:tokens가 빠진 토큰과 두 판의 대비를 잰다). 선택자 세기가 :root와 같아 이 블록이 뒤에 있어야 이긴다.
+   모서리 · 굵기(--radius · --card-radius · --field-radius · --field-border-width) · --accent-glow는 판과 상관없어 다시 적지 않는다.
+   바탕 · 상태색 값은 어드민 플랫폼 다크 판에서 그대로 — 추정. 강조만 이 레포 연두로 바꿨다(추정 · 대비는 이 레포에서 다시 잼 — check:tokens · check:a11y:dark).
+   쪽 바탕이 가장 어둡고 카드 · 띄운 판이 한 단씩 밝다(HeroUI 다크 기본과 같은 층) */
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* ── 강조(연두 — 라이트 주색 #56771c와 같은 색상 82°에서 밝기만 올림 · 채도 45 · 밝기 55) ──
+     다크에서는 강조색 하나가 진한 바탕 위 글자(링크 · 지금 위치 · 초점 고리)이자 채움(단추 · 고른 토글 · 페이지 번호)의 바탕이다 →
+     밝은 색 + 그 위 글자는 어두운 색(--accent-foreground). 기준: 쪽 바탕 · 카드 · 띄운 판 위 4.5 이상 · --accent-foreground와 4.5 이상.
+     옅은 칩 · 사이드바 지금 위치 바탕은 아래에서 이 값을 섞어 만든다 */
+  --accent: #9ac059;
+  --accent-hover: #aaca72;
+  --accent-foreground: #0d1405;
+
+  /* ── 시안 2 이름 토큰 ── */
+  /* 쪽 바탕 — 가장 어둡다(카드 · 상단바가 그 위에 한 단 밝게) */
+  --page: #0e1218;
+  --chrome-line: #2a323d;
+  --band: #1b212a;
+  --nav-active: color-mix(in oklab, var(--accent) 16%, var(--background));
+  --nav-foreground: #c8d1dc;
+  --nav-icon: #8d99a8;
+  --th-foreground: #c8d1dc;
+  --control-line: #3a4452;
+  --control-bg: var(--background);
+  --control-bg-hover: #1f2630;
+  --control-bg-pressed: #262e39;
+
+  /* ── 바탕 · 글자 ── */
+  --background: #161b23;
+  --surface: #161b23;
+  --surface-secondary: var(--band);
+  --surface-tertiary: #222a34;
+  /* 떠 있는 판(메뉴 · 대화 상자 · 알림 · 고르기 목록) — 카드보다 한 단 밝게(그림자가 잘 안 보이는 다크에서 층을 밝기로) */
+  --overlay: #1e2530;
+  --foreground: #e6ebf1;
+  --muted: #9ba7b6;
+  --border: #2a323d;
+  --separator: #222a34;
+  --default: #262e39;
+  --default-foreground: #e6ebf1;
+
+  /* ── 강조에서 나온 것 ── */
+  --focus: var(--accent);
+  --link: var(--accent);
+  --action: var(--accent);
+  --action-foreground: var(--accent-foreground);
+  --action-hover: var(--accent-hover);
+
+  /* ── 옅은 칩 · 배지 — 바탕은 카드에 색을 조금 섞고, 글자는 밝은 색 ── */
+  --accent-soft: color-mix(in oklab, var(--accent) 18%, var(--surface));
+  --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, #ffffff);
+  --accent-soft-hover: color-mix(in oklab, var(--accent) 24%, var(--surface));
+  --success: #4cc38a;
+  --success-soft: color-mix(in oklab, #4cc38a 14%, var(--surface));
+  --success-soft-foreground: #5fd39a;
+  /* 경고 채움 — HeroUI 다크 기본값 그대로 */
+  --warning: oklch(0.8203 0.1388 76.34);
+  --warning-soft: color-mix(in oklab, #f0b35b 12%, var(--surface));
+  --warning-soft-foreground: #f0b35b;
+  /* 데모 띠 — 사용자 웹 다크(프리셋 d-b3 다크 --hero · --hero-foreground) · 글자 7.15:1 */
+  --demo-band: #3b4d23;
+  --demo-band-foreground: #d9e7cb;
+  /* 위험 — 글자(오류 글 · 로그아웃)로도 위험 단추 바탕으로도 쓴다 → 밝은 빨강 + 단추 글자는 어두운 색 */
+  --danger: #ff7b72;
+  --danger-foreground: #1b0a09;
+  --danger-soft: color-mix(in oklab, #ff7b72 14%, var(--surface));
+  --danger-soft-foreground: #ff8f87;
+  --default-soft: #262e39;
+  --default-soft-foreground: var(--muted);
+
+  /* ── 입력칸 — 카드보다 어둡게(칸이 들어가 보이게) · 경계 3:1 ── */
+  --field-background: #10151c;
+  --field-foreground: var(--foreground);
+  --field-border: #6b7788;
+  --field-placeholder: var(--muted);
+  --field-shadow: 0 0 0 0 transparent;
+
+  /* ── 그림자 — 어두운 바탕에서는 잘 안 보여 1px 테두리 고리를 더한다 ── */
+  --surface-shadow: 0 0 0 1px #222a34, 0 4px 12px 0 rgba(0, 0, 0, 0.35);
+  --overlay-shadow: 0 0 0 1px #2f3844, 0 12px 28px 0 rgba(0, 0, 0, 0.5);
+  --backdrop: rgba(0, 0, 0, 0.6);
+
+  --gauge-track: #2a323d;
+  /* 차트 계열 색 — 채움 색을 그대로 쓴다(라이트 식은 글자색을 섞어 어둡게 하지만 다크 글자색은 밝아 파스텔로 바랜다) */
+  --chart-warning: var(--warning);
+  --chart-success: var(--success);
+  /* 차트 툴팁 그림자 — 어두운 그림자(라이트 식은 다크에서 밝게 번진다) */
+  --tip-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* 시안 2 이름 토큰을 Tailwind 색 이름으로 — bg-page · border-chrome-line · bg-band · bg-nav-active · text-nav-foreground · text-nav-icon · text-th-foreground · border-control-line · bg-control-bg */
+@theme inline {
+  --color-page: var(--page);
+  --color-chrome-line: var(--chrome-line);
+  --color-band: var(--band);
+  --color-nav-active: var(--nav-active);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-nav-icon: var(--nav-icon);
+  --color-th-foreground: var(--th-foreground);
+  --color-control-line: var(--control-line);
+  --color-control-bg: var(--control-bg);
+}
+
+@theme {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+/* 고정 상단바 높이 · 검토 막대 높이 · 화면 높이 — 레이아웃 변수는 @theme 밖(:root)에 둔다(@theme의 이름은 Tailwind 크기 이름이 된다).
+   검토 막대(components/review)가 있으면 40 — 쪽 아래 여백 · 사이드바 높이 · 셸 밖 쪽 최소 높이가 이 값을 뺀다.
+   화면 높이(--screen-h — 6차 #19): 지금 보이는 높이 100dvh(폰 주소창 · 툴바가 나와 있으면 그만큼 뺀 높이 — 100vh는 툴바가 숨은 큰 높이라
+   툴바가 보이는 폰에서 로그인 쪽이 넘쳐 스크롤이 생겼다). dvh를 모르는 엔진은 100vh로 물러난다(@supports) */
+:root {
+  --topbar-h: 4rem;
+  --review-h: 0px;
+  --screen-h: 100vh;
+}
+@supports (height: 100dvh) {
+  :root {
+    --screen-h: 100dvh;
+  }
+}
+:root:has([data-slot="review-bar"]) {
+  --review-h: 40px;
+}
+/* 데모 띠(데모 빌드 — components/demo/demo-band.tsx) 높이 — 폭마다 고정 · 늘 한 줄(768 아래 줄인 글 · 36px = 사용자 웹 h-9 · 768 이상 32px · 세 엔진 실측) · 셸 · 로그인 · 초대 · 오류 쪽 최소 높이가 뺀다 */
+:root {
+  --demo-h: 0px;
+}
+:root:has([data-slot="demo-band"]) {
+  --demo-h: 2.25rem;
+}
+@media (min-width: 48rem) {
+  :root:has([data-slot="demo-band"]) {
+    --demo-h: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    /* 고정 상단바 밑으로 Tab 초점 · 앵커가 숨지 않게(WCAG 2.2 SC 2.4.11) */
+    scroll-padding-top: calc(var(--topbar-h) + 0.75rem);
+  }
+  body {
+    @apply bg-page font-sans text-foreground antialiased;
+    /* 검토 막대(화면 아래 고정)가 쪽 끝을 가리지 않게 */
+    padding-bottom: var(--review-h);
+  }
+}
+
+/* HeroUI 부품 보정 — HeroUI 부품 CSS와 **같은 층(@layer components)**에, HeroUI 뒤에 둔다.
+   같은 층 · 같은 선택자 세기라 나중에 온 이쪽이 HeroUI 기본을 이기고, 부품에 준 className(@layer utilities)은 이쪽을 이긴다.
+   ※ 사용자 웹 토큰은 이 규칙들을 층 밖에 두어 className이 못 덮었다(어드민 시안이 `variant="ghost"` 위에 색 변수를 얹어 우회했다).
+     층 밖은 모든 층을 이기므로 `className="[--button-bg:…]"` · `rounded-[6px]` 같은 덮기가 먹지 않았다 — 그래서 층 안으로 옮겼다 */
+@layer components {
+  /* 채움 단추 — 칸 · 글자를 토큰 --action*으로. 진한 단추는 이 변형(variant="primary") 하나로 정리했다(시안의 --foreground 진한 단추 · ghost 우회 없음) */
+  .button--primary {
+    --button-bg: var(--action);
+    --button-bg-hover: var(--action-hover);
+    --button-bg-pressed: var(--action-hover);
+    --button-fg: var(--action-foreground);
+  }
+  /* 단추 모서리 — [TA] 8px(HeroUI 기본 rounded-3xl은 --radius 8에서 24가 된다) */
+  .button {
+    border-radius: var(--radius);
+  }
+  /* 보조 단추 — [TA] Edit · Filter: 흰 바탕 · 1px 선 · #344054 */
+  .button--secondary {
+    --button-bg: var(--control-bg);
+    --button-bg-hover: var(--control-bg-hover);
+    --button-bg-pressed: var(--control-bg-pressed);
+    --button-fg: var(--nav-foreground);
+    border: 1px solid var(--control-line);
+  }
+  .button--outline {
+    --button-fg: var(--nav-foreground);
+    border-color: var(--control-line);
+  }
+
+  /* ④ 토글 고른 칸 — HeroUI 기본은 고른 칸을 강조색 15%로 칠해 안 고른 칸과 거의 같다(WCAG 1.4.11) → 강조색으로 채운다(사용자 웹 ④) */
+  .toggle-button {
+    --toggle-button-bg-selected: var(--accent);
+    --toggle-button-bg-selected-hover: var(--accent-hover);
+    --toggle-button-bg-selected-pressed: var(--accent-hover);
+    --toggle-button-fg-selected: var(--accent-foreground);
+  }
+
+  /* ⑦ 라디오는 늘 원 — HeroUI는 라디오 모서리를 --radius에 묶어 작은 --radius 테마에서 네모가 된다 */
+  .radio__control,
+  .radio__indicator:empty::before {
+    border-radius: 9999px;
+  }
+
+  /* ⑧ 카드 — [FA] 흰 바탕 · 테두리 없음 · 그림자(--surface-shadow) / 모서리 12 · 안 여백 [FA] card-body 20.
+     머리 띠가 있는 카드(components/kit/panel.tsx)는 className p-0으로 덮는다 */
+  .card {
+    border-radius: var(--card-radius);
+    border-color: transparent;
+    padding: 20px;
+  }
+  /* 구역 제목 — [TA] 카드 제목 16/500~18/600 → 16/600 줄 24 */
+  .card__title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+}
+
+/* 맨 위로 단추(components/shell/back-to-top.tsx) — 서랍 · 확인 창 · 팝오버가 열린 동안은 감춘다(사용자 웹 backlog 37과 같은 규칙).
+   알림(토스트)도 role=alertdialog라 뺀다 */
+html:has([role="dialog"], [role="alertdialog"]:not(.toast-region *))
+  [data-slot="back-to-top"] {
+  display: none;
+}
+
+/* 화면 이동 막대(components/kit/nav-pending.tsx NavProgress — W7 B13) — 100ms 뒤 보이고(짧은 이동은 깜박이지 않게) 막대가 왼쪽에서 오른쪽으로 오간다.
+   움직임 줄이기 설정이면 오가지 않고 가운데 그대로 */
+@keyframes nav-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nav-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* 알림 남은 시간 막대(components/kit/toaster.tsx — 6차 ④ 4 · 사용자 웹 globals.css와 같은 꼴) — 성공 알림 위쪽 3px 막대가 오른쪽 끝에서 줄고, 끝나면 알림을 닫는다.
+   알약 모양으로 자르는 틀(.toast-timer-track — 같은 둥글기 · overflow hidden) 안에 둔다. 멈춤: 마우스가 알림 위(hover 되는 기기) · 초점이 알림 안 · 창이 숨음.
+   움직임 줄이기면 막대는 줄지 않고(불투명도만 그대로인 애니메이션) 시간만 흘러 같은 때에 닫힌다 */
+.toast-timer-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.toast-timer {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: toast-timer var(--toast-ms, 3000ms) linear forwards;
+}
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes toast-timer-still {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) {
+  .toast:hover .toast-timer {
+    animation-play-state: paused;
+  }
+}
+.toast:focus-within .toast-timer,
+html[data-page-hidden] .toast-timer {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-timer {
+    animation-name: toast-timer-still;
+  }
+}
+
+/* 처리 중 단추 안전망(6차 ④ 13 · 사용자 웹 globals.css 「처리 중 버튼 안 진행 표시」와 같은 꼴) — HeroUI Button isPending(data-pending)인데 BusyMark를 빠뜨린 단추에도 도는 표시.
+   BusyMark · Spinner가 이미 있으면 겹치지 않게 뺀다. 접근 이름에 글을 붙이지 않는다(대체 글 없음 — react-aria isPending이 「진행 중」을 알리고 BusyMark도 aria-hidden — 두 번 읽힘 막음).
+   움직임 줄이기면 돌지 않는다(표시는 남는다) */
+.button[data-pending]:not(:has(.spinner, [data-busy-mark]))::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 9999px;
+  animation: busy-spin 0.6s linear infinite;
+}
+@keyframes busy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button[data-pending]:not(:has(.spinner, [data-busy-mark]))::before {
+    animation: none;
+  }
+}

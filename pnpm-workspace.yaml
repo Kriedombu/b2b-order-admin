@@ -1,0 +1,12 @@
+packages: []
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+  msw: false
+
+# 의존성 고정 — @sentry/nextjs 11.6.0 → @sentry/bundler-plugins → glob 13(GHSA-3g3m-2fjr-6pw4 · minimatch GHSA-g3hv-75wg-m249 · 중간 등급 — 2026-11-06 감사 빨강).
+# 2026-12-09 감사 빨강: glob ≤14.0.5(GHSA-qxr8-q827-836c · GHSA-c6wh-w8c3-cv3g) · 그 아래 minimatch ≤11.0.7(GHSA-cf2h-pxjq-68xw 높음 · GHSA-c859-jr93-m5j4 · GHSA-hqmv-qgp3-jx75) → glob 14.0.7(minimatch ^11.0.5가 고친 판으로 풀린다)
+# 고친 판을 끌어오는 Sentry는 11.11.0(2026-11-05 공개 — pnpm 최소 공개 기간 안 · 예외 파일을 받지 않는다)뿐이라 glob만 올린다(백엔드와 같다). @sentry/nextjs를 11.11 이상으로 올리면 이 줄을 지운다. 이미지 빌드에도 들어간다(Dockerfile)
+overrides:
+  glob: 14.0.7

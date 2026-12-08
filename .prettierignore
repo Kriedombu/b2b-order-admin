@@ -1,0 +1,16 @@
+dist/
+node_modules/
+.next/
+.turbo/
+coverage/
+pnpm-lock.yaml
+.pnpm-store/
+.claude/
+# 생성 파일(계약에서 만든 타입)
+lib/api/schema.d.ts
+.next-*/
+.check/
+.captures/
+# 형제 레포(사용자 웹 · 백엔드)의 바이트 사본(check:fixtures-copy가 원본과 바이트까지 견준다) — 서식을 바꾸지 않는다
+lib/mock/fixtures/data.json
+.backend/
