@@ -4,6 +4,8 @@
 
 > 포트폴리오용 프로젝트입니다. 회사 · 거래처 · 상품은 모두 지어낸 것입니다.
 
+**데모:** https://b2b-demo-admin.vercel.app · 사용자 웹 https://b2b-demo-web.vercel.app
+
 ## 세 레포 구성
 
 서비스는 레포 셋으로 나뉩니다. 레포 사이의 경계는 API 계약 파일(OpenAPI) 하나입니다.
