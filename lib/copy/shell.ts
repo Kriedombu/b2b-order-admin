@@ -18,7 +18,7 @@ export const shell = {
     mail: "메일은 보내지 않습니다",
     /** 768 아래 한 줄(띠 글을 줄임 — 사용자 웹 lib/copy/ko.ts componentsSiteDemoBar.jjalbeun과 같은 글) */
     short: (min: string) => `데모 · ${min}분 뒤 처음 모습으로`,
-    /** 띠 오른쪽 사용자 웹으로 가는 링크(NEXT_PUBLIC_DEMO_WEB_URL이 있을 때만 — 사용자 2026-11-17 「데모알림 헤더에 어드민과 웹을 오갈 수 있는 얇은 버튼」)
+    /** 띠 오른쪽 사용자 웹으로 가는 링크(NEXT_PUBLIC_DEMO_WEB_URL이 있을 때만 — 사용자 2026-11-17 요청)
      *  보이는 글 = 링크 이름(좁은 창은 short) · 새 탭 · 체험 거래처 안내는 설명(aria-describedby · title) */
     toWeb: {
       label: "쇼핑몰 화면 보기",

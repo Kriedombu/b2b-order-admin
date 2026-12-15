@@ -673,7 +673,7 @@ export const ORDER_CSV_HEADERS = b2b.csv.orderHeaders
 export const IMAGE_LIMIT = 5
 /** 두 크기의 긴 변(px) — small 카드 · 줄 · large 상세(설계안 §3 Q3). 어드민 브라우저가 canvas로 줄여 JPEG로 올린다 */
 export const IMAGE_SIZES = { small: 400, large: 1200 } as const
-/** 한 파일 상한(바이트) — 2MB(데모 전환 · 계약 1.14.0 · 사용자 「업로드 제한만 바꿔」 2026-11-17): 두 장(small · large) 한 요청이 Vercel 함수 본문 상한 4.5MB 안에 들게.
+/** 한 파일 상한(바이트) — 2MB(데모 전환 · 계약 1.14.0 · 사용자 요청 2026-11-17): 두 장(small · large) 한 요청이 Vercel 함수 본문 상한 4.5MB 안에 들게.
  *  줄인 JPEG는 보통 수백 KB(설계안 §2-5) — 넘으면 브라우저가 품질을 낮춰 다시 줄인다(lib/photo.ts). 전 4MB(백엔드 `src/images.ts` `IMAGE_FILE_MAX` — 1.14.0에서 같은 값으로) */
 export const IMAGE_MAX_BYTES = 2 * 1024 * 1024
 /** 고를 수 있는 형식(설계안 §3 Q2 — HEIC 등은 거절) */

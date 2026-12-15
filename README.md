@@ -11,8 +11,8 @@
 | 레포                | 역할                                         |
 | ------------------- | -------------------------------------------- |
 | `b2b-order-admin`   | 어드민 웹(이 레포)                           |
-| `b2b-order-web`     | 거래처가 쓰는 사용자 웹                      |
-| `b2b-order-backend` | 백엔드 API · DB · 배포 스크립트 · 계약 원본 |
+| [`b2b-order-web`](https://github.com/Kriedombu/b2b-order-web)     | 거래처가 쓰는 사용자 웹                      |
+| [`b2b-order-backend`](https://github.com/Kriedombu/b2b-order-backend) | 백엔드 API · DB · 배포 스크립트 · 계약 원본 |
 
 계약(`contract/openapi.yaml`)과 목 데이터(`lib/mock/fixtures/data.json`)는 형제 레포 원본의 바이트 사본입니다. 계약 변경 기록은 [`CHANGELOG.md`](CHANGELOG.md)에 있습니다.
 

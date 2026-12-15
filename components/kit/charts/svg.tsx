@@ -1,6 +1,6 @@
 "use client"
 
-// 다듬은 인라인 SVG 차트 — 의존성 0(사용자 판정 2026-10-21 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」).
+// 다듬은 인라인 SVG 차트 — 의존성 0(사용자 판정 2026-10-21).
 // 폭을 재서(ResizeObserver) 픽셀 좌표로 그린다(글자 · 모서리가 늘어나지 않게).
 // 막대 끝 모서리 5 · 가로 격자만 · 곡선(monotone — d3 curveMonotoneX와 같은 기울기 식) · 위→아래로 옅어지는 영역 · 점은 hover에만.
 // 접근성: <svg role="img"> + <title> · aria-describedby(글 요약 — ChartFrame · 카드 아래 글) · tabIndex=0 ·

@@ -9,7 +9,7 @@ export const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? ""
 /** 사용자 웹 데모 주소(데모 띠 「쇼핑몰 화면 보기」 링크 — 새 탭) — http(s) 주소가 아니거나 비면 링크를 그리지 않는다(납품판에는 값이 없다) */
 const webUrl = (process.env.NEXT_PUBLIC_DEMO_WEB_URL ?? "").trim()
 export const DEMO_WEB_URL = /^https?:\/\/[^\s]+$/.test(webUrl) ? webUrl : ""
-/** 다음 정각까지 남은 분(브라우저 시계 · 1-60) — 사용자 웹 lib/demo.ts와 같은 이름 · 같은 셈(두 띠가 같은 수 — 사용자 2026-11-17 「맞추고」).
+/** 다음 정각까지 남은 분(브라우저 시계 · 1-60) — 사용자 웹 lib/demo.ts와 같은 이름 · 같은 셈(두 띠가 같은 수 — 사용자 2026-11-17 요청).
  *  남은 밀리초를 60000으로 나눠 올림 · 최소 1: 정각 직전 30초는 1 · 정각 그 순간은 60. 시험은 pnpm check:demo 첫 줄 */
 export function minutesToNextHour(now: Date): number {
   const next = new Date(now)

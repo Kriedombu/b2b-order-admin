@@ -63,7 +63,7 @@ export function DemoBand() {
         >
           <span className="md:hidden">{d.toWeb.short}</span>
           <span className="max-md:hidden">{d.toWeb.label}</span>
-          {/* 사용자 웹 「관리자 화면 보기」와 같은 아이콘(lucide ExternalLinkIcon · size-3 · 글자색 — 사용자 2026-11-17 「아이콘으로 통일」) */}
+          {/* 사용자 웹 「관리자 화면 보기」와 같은 아이콘(lucide ExternalLinkIcon · size-3 · 글자색 — 사용자 2026-11-17 요청) */}
           <ExternalLinkIcon aria-hidden className="size-3" />
           <span id={hintId} hidden>
             {d.toWeb.hint}
